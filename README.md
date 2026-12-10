@@ -188,3 +188,11 @@ The early-frame extensions and the separate moving torso/static pants produced v
 ## Current fix: complete photographic pose frames
 
 Enlarging the articulated test still exposed angular sleeve distortion, so I did not publish that mesh experiment. I replaced the disconnected GIF/hand/trouser composite with six completed full-body photographic poses. In each pose the hand, sleeve, shirt, waist and trousers are one continuous image. The original photographic face is overlaid in each pose with a softly blended edge; the cap, neckline, and full-body silhouette remain continuous within each completed frame. Feet share a common baseline. The website steps through opening, reaching, wrapping, holding with a forward lean, and releasing; it does not deform separate wrist or waist patches. This is a short sequence of AI-assisted poses, not original full-body video, and it can look less fluid than captured footage. Earlier descriptions of the split-body and mesh experiments are historical. The archived Mac app remains unchanged.
+
+## Continuous hug playback
+
+The six complete photographic poses still looked stepped when switched directly. I tested ordinary optical-flow blending, but rejected its ghosted hands and distorted shirt. I instead used the local RIFE interpolation utility to create 75 intermediate images between the six source poses: 81 images from open arms to the held embrace. I add the reverse motion and short holds to form a roughly four-second transparent loop encoded at 60 fps. The browser plays the resulting animated WebP directly; it does not switch between six still poses in JavaScript. Reduced-motion preferences retain a still pose.
+
+I captured the source poses losslessly, preserved the reference-face imagery, and encoded the 768 × 768 animation at high quality. This reduces added processing artifacts but does not recover detail absent from the original photos; the character can still look soft when enlarged, and fast hand transitions may show interpolation blur. The downloaded Mac app is unchanged.
+
+Interpolation utility: https://github.com/nihui/rife-ncnn-vulkan (MIT license). The utility and model run locally during asset preparation; visitors do not install them or send their images to an API.
