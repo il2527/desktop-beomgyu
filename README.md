@@ -1,3 +1,11 @@
+## My conversation-first iteration
+
+I replaced the separate action grid with six first-person conversation choices. I wanted visitors to discover what the character can do without having to guess the exact keywords. The opening message introduces Stay, Walk, Run, Celebrate, Hug, and the Trash demonstration. Clicking a sentence sends it into the conversation and selects the same animation state as a typed request. “What else can we do?” brings back all six choices, so later replies do not hide the other features.
+
+I kept free text in English and Chinese, with an expandable “What can I say?” guide. I deliberately distinguish expressing a feeling from asking for an action: “Today was exhausting” offers Hug, Stay, or Walk without changing the current animation; “A hug, please” selects Hug directly. A recognized success can trigger Celebrate. Unrecognized or conflicting feelings lead to a question, and action negations leave the current action alone. These are limited phrase rules, not full language understanding. I still need classmates to test unexpected expressions and whether the suggested replies feel personal or repetitive.
+
+I added visible “About files & Trash” guidance. The website uses a sample note and Undo. Real files require explicit selection or a drag-and-drop in the Mac app; text alone never selects, reads, moves, or deletes a real file. I did not add real file access to this web prototype. I kept speed contextual to Walk/Run, size controls, the download, and the existing animation assets unchanged.
+
 ## My preset conversation update
 
 I wanted the companion to feel more personal without making the page into a long chat screen. I added a small conversation panel beside the character and kept all six actions: Stay, Walk, Run, Celebrate, Hug, and Take out trash. Each action has a written response and three suggested replies. I can click a suggestion or type a short message. English and Chinese keywords such as “I’m tired” / “我很累” select Hug; happy or finished messages select Celebrate. Unrecognized messages explain the limits and offer choices rather than pretending to understand everything.
