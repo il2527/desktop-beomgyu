@@ -28,7 +28,7 @@
  html,body{height:100%;overflow:hidden}
  .page-shell{height:100svh;display:flex;flex-direction:column;padding:18px 0 12px;overflow:hidden}
  .page-header,.download-bar,.page-footer{flex-shrink:0}
- .studio-layout{flex:1;min-height:0;max-height:560px;align-items:stretch;overflow:hidden}
+ .studio-layout{flex:1;min-height:0;align-items:stretch;overflow:hidden}
  .preview-card,.settings-card{min-height:0;overflow:hidden}
  .desktop-scene{height:auto;min-height:0;flex:1}
  .settings-card{padding:14px;gap:10px}
