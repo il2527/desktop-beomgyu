@@ -135,3 +135,8 @@ body.quiet-comfort .desktop-scene{box-shadow:inset 0 0 70px #ffffff70}
 body.motion-ready.quiet-comfort:has(#celebrate:checked) .still{animation:none;transform:none}
 .hug-message{top:60px}
 @media(prefers-reduced-motion:reduce){body:has(#celebrate:checked) .still{animation:none!important;transform:none!important}}
+
+/* Full silhouette: complete hands stay inside a padded viewBox at every pose. */
+.complete-hug{display:none;position:absolute;left:-25%;top:0;width:150%;height:100%;overflow:visible}
+body:has(#hug:checked) .complete-hug{display:block}
+body:has(#hug:checked) .hug-preview{display:none!important}

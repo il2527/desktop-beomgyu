@@ -21,6 +21,10 @@
  }
  const rotate=(p,o,r)=>[o[0]+(p[0]-o[0])*Math.cos(r)-(p[1]-o[1])*Math.sin(r),o[1]+(p[0]-o[0])*Math.sin(r)+(p[1]-o[1])*Math.cos(r)];
  const specs={
+  hug:[
+   {name:'left-arm',points:[[340,410],[250,490],[150,535],[80,550]],widths:[82,65,45,70],swing:-5,lower:-15,elbow:1},
+   {name:'right-arm',points:[[680,410],[775,490],[875,540],[955,550]],widths:[82,65,45,70],swing:5,lower:15,elbow:1}
+  ],
   walk:[
    {name:'front-arm',points:[[270,155],[305,235],[355,285],[371,301]],widths:[23,20,15,23],swing:46,lower:40,elbow:1},
    {name:'rear-arm',points:[[215,155],[180,250],[155,330],[155,351]],widths:[25,22,15,21],swing:-46,lower:-40,elbow:1}
@@ -80,6 +84,7 @@
  const walkParts=['front-leg','rear-leg'].map(name=>$('.walk-'+name));
  PhotoGaits.init('walk',$('.walk-rig'));
  PhotoGaits.init('run',$('.run-rig'));
+ PhotoGaits.init('hug',$('.hug-rig'));
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let x=80,y=110,target=null,last=0,distance=0,speed=0,face=1,heading=.4,turn=0,turnAt=0,turnVelocity=0,previousMode=null,celebrationAt=0;
  document.body.classList.add('motion-ready');
@@ -122,7 +127,7 @@
   $('#response-description').textContent=descriptions[mode];
   $('#feeling-label').textContent=quiet?(mode==='celebrate'?'Quiet comfort · A little win':mode==='hug'?'Quiet comfort · Take your time':'Quiet comfort · No hurry'):'Playful · A little energy';
   $('.hug-message').textContent=quiet?'Take your time. You don’t have to do everything right now.':"Feel upset? Feel tired? Do not worry I will always be on your side";
-  if($('#hug').checked)hugStep();
+  // The complete figure uses a continuous arm rig; the cropped GIF is retained only in source history.
   caption.textContent=descriptions[mode];
  }
  document.querySelectorAll('input[name="movement"]').forEach(el=>el.addEventListener('change',modeChanged));
@@ -194,6 +199,11 @@
   const celebrationProgress=Math.min(1,(now-celebrationAt)/1800);
   const quietNod=-2*Math.sin(celebrationProgress*Math.PI)**2;
   const bob=reduced.matches?0:moving?Math.sin(distance*.19)*(run?2:1)*($('#quiet').checked?.3:1):celebrate?($('#quiet').checked?quietNod:Math.sin(now*.006)*4):0;
+  if(hugging){
+   const quiet=$('#quiet').checked;
+   const phase=reduced.matches?Math.PI:quiet?Math.min(Math.PI,((now-celebrationAt)/2200)*Math.PI):(now-celebrationAt)/5200*Math.PI*2;
+   PhotoGaits.update('hug',phase);
+  }
   const drawX=hugging?maxX/2:x, drawY=hugging?maxY:y+bob;
   orbit.style.transform=`translate(${drawX}px,${drawY}px) scaleX(${moving?facing:1})`;
   requestAnimationFrame(tick);
