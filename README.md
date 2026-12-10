@@ -1,3 +1,7 @@
+## My fixed conversation layout correction
+
+I corrected the chat layout so new messages never increase the desktop cards or page height. The desktop shell is constrained to the viewport, both cards have a bounded height, and only the conversation log scrolls. I removed the roomier layout expansion and kept Download outside the scrolling region. Chat bubbles do not shrink; their container scrolls instead. Mobile retains the stacked layout so small screens can still reach every control.
+
 ## My roomier layout update
 
 I enlarged the two main cards so the preview and conversation use available desktop window height instead of leaving a large empty area below Download. I widened the conversation column to 400px, increased headings, messages, reply buttons, and input spacing, and let the chat history grow with the card. I kept history scrolling inside its own region and retained the stacked mobile layout. Download remains below the cards; when the window is short or guidance expands, the page can scroll naturally rather than clipping controls. The character artwork, movement, and conversations are unchanged.
