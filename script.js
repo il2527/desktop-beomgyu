@@ -1,27 +1,3 @@
-// Keep the original pose images and positions. Only dissolve between them.
-(() => {
- let frames=null;
- const canvas=document.querySelector('.hug-soft'),context=canvas.getContext('2d');
- canvas.width=768;canvas.height=768;context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
- window.HugSoft={draw:(a,b,t)=>{
-  if(!frames)return false;
-  context.clearRect(0,0,768,768);context.globalCompositeOperation='source-over';context.globalAlpha=a===b?1:1-t;context.drawImage(frames[a],0,0,768,768);
-  if(a!==b){context.globalCompositeOperation='lighter';context.globalAlpha=t;context.drawImage(frames[b],0,0,768,768);}
-  context.globalAlpha=1;context.globalCompositeOperation='source-over';return true;
- }};
- (async()=>{
-  const source=document.querySelector('.whole-frame-hug'),images=[];
-  for(const pose of source.querySelectorAll('.hug-pose')){
-   const clone=pose.cloneNode(true);clone.style.display='inline';clone.style.opacity=1;
-   const markup='<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="0 0 512 512">'+source.querySelector('defs').outerHTML+clone.outerHTML+'</svg>';
-   const url=URL.createObjectURL(new Blob([markup],{type:'image/svg+xml'})),image=new Image();
-   await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=url;});
-   const frame=document.createElement('canvas');frame.width=768;frame.height=768;frame.getContext('2d').drawImage(image,0,0,768,768);URL.revokeObjectURL(url);images.push(frame);
-  }
-  frames=images;HugSoft.draw(0,0,0);document.body.classList.add('hug-soft-ready');
- })().catch(()=>{});
-})();
-
 // Photo-textured arm strips share vertices at each joint. The shoulder root stays
 // attached to the torso; there are no independently rotating sleeve cutouts.
 (() => {
@@ -106,7 +82,7 @@
  PhotoGaits.init('run',$('.run-rig'));
 
  const wholeHugPoses=[...document.querySelectorAll('.hug-pose')];
- const hugTiming=[{a:0,b:0,ms:650},{a:0,b:1,ms:160},{a:1,b:2,ms:160},{a:2,b:3,ms:160},{a:3,b:4,ms:220},{a:4,b:5,ms:160},{a:5,b:5,ms:700},{a:5,b:4,ms:160},{a:4,b:3,ms:160},{a:3,b:2,ms:160},{a:2,b:1,ms:160},{a:1,b:0,ms:160},{a:0,b:0,ms:400}];
+ const hugTiming=[{pose:0,ms:650},{pose:1,ms:160},{pose:2,ms:160},{pose:3,ms:160},{pose:4,ms:220},{pose:5,ms:700},{pose:4,ms:160},{pose:3,ms:160},{pose:2,ms:160},{pose:1,ms:160},{pose:0,ms:400}];
  const hugDuration=hugTiming.reduce((sum,step)=>sum+step.ms,0);
  let shownHugPose=-1;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -210,10 +186,14 @@
   const quietNod=-2*Math.sin(celebrationProgress*Math.PI)**2;
   const bob=reduced.matches?0:moving?Math.sin(distance*.19)*(run?2:1):celebrate?Math.sin(now*.006)*4:0;
   if(hugging){
-   let time=(now-celebrationAt)%hugDuration,segment=hugTiming[0];
-   for(const step of hugTiming){segment=step;if(time<step.ms)break;time-=step.ms;}
-   const a=reduced.matches?5:segment.a,b=reduced.matches?5:segment.b,t=a===b?0:time/segment.ms;
-   if(!HugSoft.draw(a,b,t))wholeHugPoses.forEach((el,i)=>{el.style.display=i===a||i===b?'inline':'none';el.style.opacity=a===b?1:i===a?1-t:t;});
+   let time=(now-celebrationAt)%hugDuration,pose=0;
+   for(const step of hugTiming){if(time<step.ms){pose=step.pose;break;}time-=step.ms;}
+   if(reduced.matches)pose=5;
+   if(pose!==shownHugPose){
+    wholeHugPoses.forEach((el,i)=>el.style.display=i===pose?'inline':'none');
+    shownHugPose=pose;
+   }
+   document.querySelector('.whole-frame-hug').dataset.stage=pose===0?'open':pose>3?'hold':'wrap';
   }
   const drawX=hugging?maxX/2:x, drawY=hugging?Math.max(minY,maxY-26):y+bob;
   orbit.style.transform=`translate(${drawX}px,${drawY}px) scaleX(${moving?facing:1})`;

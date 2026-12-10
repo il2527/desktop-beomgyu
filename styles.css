@@ -143,9 +143,3 @@ body:has(#hug:checked) .hug-preview{display:none!important}
 
 /* Reserve room below the complete hug so captions never cover the shoes. */
 body:has(#hug:checked) .scene-caption{bottom:68px}
-
-/* Brief dissolves only: no generated intermediate poses or body warping. */
-.hug-soft{display:none;position:absolute;left:-25%;top:0;width:150%;height:100%;object-fit:contain;pointer-events:none}
-body.hug-soft-ready:has(#hug:checked) .hug-soft{display:block}
-body.hug-soft-ready:has(#hug:checked) .whole-frame-hug{visibility:hidden}
-.whole-frame-hug{isolation:isolate}.hug-pose{mix-blend-mode:plus-lighter}
