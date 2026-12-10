@@ -81,7 +81,7 @@
  PhotoGaits.init('walk',$('.walk-rig'));
  PhotoGaits.init('run',$('.run-rig'));
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let x=80,y=110,target=null,last=0,distance=0,speed=0,face=1,heading=.4,turn=0,turnAt=0,turnVelocity=0,previousMode=null;
+ let x=80,y=110,target=null,last=0,distance=0,speed=0,face=1,heading=.4,turn=0,turnAt=0,turnVelocity=0,previousMode=null,celebrationAt=0;
  document.body.classList.add('motion-ready');
  function reset(){target=null;speed=0;turnAt=0;}
  document.querySelectorAll('input[name="size"]').forEach(el=>el.addEventListener('change',reset));
@@ -91,7 +91,9 @@
  function hugStep(){
   if(!$('#hug').checked)return;
   hug.src=hugImages[hugIndex].src;
-  const delay=hugFrames[hugIndex].delay * ($("#quiet").checked ? 1.7 : 1);
+  // Hold the original final frame for a reassuring pause before the next hug.
+  const quiet=$('#quiet').checked;
+  const delay=hugFrames[hugIndex].delay*(quiet?1.7:1)+(quiet&&hugIndex===hugFrames.length-1?1000:0);
   hugIndex=(hugIndex+1)%hugFrames.length;
   if(!reduced.matches)hugTimer=setTimeout(hugStep,delay);
  }
@@ -103,21 +105,23 @@
  $('#pace').addEventListener('input',updatePace);
  function modeChanged(){
   updatePace();
-  clearTimeout(hugTimer);hugIndex=0;
+  clearTimeout(hugTimer);
   const quiet=$('#quiet').checked;
   document.body.classList.toggle('quiet-comfort',quiet);
   const mode=document.querySelector('input[name="movement"]:checked').id;
-  if(mode!==previousMode){reset();previousMode=mode;}
+  if(mode!==previousMode){reset();hugIndex=0;previousMode=mode;}
+  celebrationAt=performance.now();
   const descriptions={
    stand: quiet?'He stays nearby, quietly keeping you company.':'He stays nearby. Choose Walk or Run to see him move.',
    walk: quiet?'No hurry. I’ll wander gently and keep you company.':'He keeps wandering with gentle, unpredictable turns.',
    run: quiet?'We can take it easy. I’m here, at your pace.':'He runs around the preview with quicker steps.',
-   celebrate: quiet?'A small, gentle celebration. Your little wins count.':'A happy bounce to celebrate your little wins!',
+   celebrate: quiet?'You did enough today. This little win deserves a quiet moment.':'A happy bounce to celebrate your little wins!',
    hug: quiet?'Take your time. You don’t have to do everything right now.':'An animated hug, just for you. You can always switch back to Stay.'
   };
   $('#response-title').textContent=({stand:'Stay',walk:'Walk',run:'Run',celebrate:'Celebrate',hug:'Hug'})[mode]+' · '+(quiet?'Quiet comfort':'Playful');
   $('#response-description').textContent=descriptions[mode];
-  $('#feeling-label').textContent=quiet?'Quiet comfort · No hurry':'Playful · A little energy';
+  $('#feeling-label').textContent=quiet?(mode==='celebrate'?'Quiet comfort · A little win':mode==='hug'?'Quiet comfort · Take your time':'Quiet comfort · No hurry'):'Playful · A little energy';
+  $('.hug-message').textContent=quiet?'Take your time. You don’t have to do everything right now.':"Feel upset? Feel tired? Do not worry I will always be on your side";
   if($('#hug').checked)hugStep();
   caption.textContent=descriptions[mode];
  }
@@ -187,7 +191,9 @@
   }
   // The run photo faces left; the walk atlas faces right.
   const facing=moving&&run?-face:face;
-  const bob=moving?Math.sin(distance*.19)*(run?2:1)*($('#quiet').checked?.3:1):celebrate?Math.sin(now*.006)*($('#quiet').checked?1:4):0;
+  const celebrationProgress=Math.min(1,(now-celebrationAt)/1800);
+  const quietNod=-2*Math.sin(celebrationProgress*Math.PI)**2;
+  const bob=reduced.matches?0:moving?Math.sin(distance*.19)*(run?2:1)*($('#quiet').checked?.3:1):celebrate?($('#quiet').checked?quietNod:Math.sin(now*.006)*4):0;
   const drawX=hugging?maxX/2:x, drawY=hugging?maxY:y+bob;
   orbit.style.transform=`translate(${drawX}px,${drawY}px) scaleX(${moving?facing:1})`;
   requestAnimationFrame(tick);

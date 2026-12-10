@@ -130,3 +130,8 @@ body.quiet-comfort .desktop-scene{box-shadow:inset 0 0 70px #ffffff70}
 .comfort-comparison button:hover{background:#eaf1e3}.comfort-comparison button:focus-visible{outline:3px solid #7d9c56;outline-offset:3px}
 @media(min-width:651px) and (max-width:900px){.comfort-comparison{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.feeling-label{transition:none}}
+
+/* Quiet celebration settles into the approved pose rather than bouncing forever. */
+body.motion-ready.quiet-comfort:has(#celebrate:checked) .still{animation:none;transform:none}
+.hug-message{top:60px}
+@media(prefers-reduced-motion:reduce){body:has(#celebrate:checked) .still{animation:none!important;transform:none!important}}
