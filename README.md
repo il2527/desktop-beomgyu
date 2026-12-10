@@ -1,3 +1,11 @@
+## My preset conversation update
+
+I wanted the companion to feel more personal without making the page into a long chat screen. I added a small conversation panel beside the character and kept all six actions: Stay, Walk, Run, Celebrate, Hug, and Take out trash. Each action has a written response and three suggested replies. I can click a suggestion or type a short message. English and Chinese keywords such as “I’m tired” / “我很累” select Hug; happy or finished messages select Celebrate. Unrecognized messages explain the limits and offer choices rather than pretending to understand everything.
+
+I use an object keyed by action to store each response and its next choices. Both radio-button changes and chat suggestions feed the existing movement state through the same change event. This keeps the selected action, animation, contextual speed control, and dialogue together. Trash remains a sample-note demonstration with Undo; typing about trash never touches real files. The original Hug frames and approved walking/running artwork are unchanged.
+
+This is a scripted prototype, not a live AI connection. Messages exist only in the current page DOM, are not saved or sent to a server, and disappear on reload. I cap visible history at 30 bubbles. A real AI integration would need a backend; I have not placed any API key in this public project. I kept the chat history in a scrollable panel, with labeled input, keyboard-accessible suggestion buttons, and a live conversation region. I still need to test whether the replies feel repetitive and which phrases classmates naturally use.
+
 # Desktop Beomgyu
 
 ## My current compact interface

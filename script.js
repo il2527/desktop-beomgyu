@@ -161,3 +161,34 @@
  }
  requestAnimationFrame(tick);
 })();
+
+
+// Intentionally scripted: user text and action choices select a shared response state.
+(() => {
+ const log=document.querySelector('#chat-log'),suggestions=document.querySelector('#chat-suggestions');
+ const input=document.querySelector('#chat-input');
+ const replies={
+  stand:{text:"I can stay right here. No need to do anything for a moment.",options:[['Stay with me','stand'],['I need a hug','hug'],['Let’s wander','walk']]},
+  walk:{text:"Let’s take a little wander. One small step at a time.",options:[['A little faster','run'],['Let’s rest','stand'],['I did something today','celebrate']]},
+  run:{text:"A little burst of energy! I’ll run around while you take your time.",options:[['Slow down','walk'],['Take a break','stand'],['You did it!','celebrate']]},
+  celebrate:{text:"That counts! Even a small win deserves a little celebration.",options:[['Celebrate with me','celebrate'],['Thank you','hug'],['Let’s relax','stand']]},
+  hug:{text:"Sounds like you could use a gentle moment. Here’s a hug. You can tell me more, or we can just stay here.",options:[['Just stay with me','stand'],['Another hug','hug'],['A little walk','walk']]},
+  trash:{text:"I’ll carry the sample note to the Trash, then celebrate. Undo will bring it back. Your real files stay untouched in this website preview.",options:[['Keep me company','stand'],['A hug afterward','hug'],['Celebrate','celebrate']]}
+ };
+ function bubble(text,you=false){const el=document.createElement('p');el.className='chat-bubble'+(you?' from-you':'');el.textContent=text;log.append(el);while(log.children.length>30)log.firstElementChild.remove();log.scrollTop=log.scrollHeight;}
+ function respond(mode,custom){const reply=replies[mode];bubble(custom||reply.text);suggestions.replaceChildren();for(const [text,next]of reply.options){const button=document.createElement('button');button.type='button';button.textContent=text;button.addEventListener('click',()=>choose(next,text));suggestions.append(button);}}
+ function choose(mode,text){bubble(text,true);const radio=document.getElementById(mode);radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}));}
+ document.querySelectorAll('input[name="movement"]').forEach(radio=>radio.addEventListener('change',()=>respond(radio.id)));
+ function intent(text){
+  if(/不要.*(抱|hug)|不想.*抱|no hug|don.?t.*hug/i.test(text))return 'stand';
+  if(/累|难过|難過|伤心|傷心|烦|煩|焦虑|焦慮|不想|疲|tired|sad|upset|exhaust|overwhelm|don.?t want|hug|抱/i.test(text))return 'hug';
+  if(/垃圾|收拾|trash|tidy|clean up/i.test(text))return 'trash';
+  if(/开心|開心|高兴|高興|成功|完成|庆祝|慶祝|happy|proud|celebrat|finished|did it|passed|good news/i.test(text))return 'celebrate';
+  if(/跑|run|energy|energetic/i.test(text))return 'run';
+  if(/走|散步|walk|wander|stroll/i.test(text))return 'walk';
+  if(/陪|待|休息|停|stay|rest|stop|quiet|sit/i.test(text))return 'stand';
+  return null;
+ }
+ document.querySelector('#chat-form').addEventListener('submit',event=>{event.preventDefault();const text=input.value.trim();if(!text)return;input.value='';const mode=intent(text);if(mode)choose(mode,text);else{bubble(text,true);respond(document.querySelector('input[name="movement"]:checked').id,"I only have a few preset replies for now, but you can choose a little moment below: stay together, wander, run, celebrate, hug, or tidy a sample note.");}});
+ bubble('Hi, how are you feeling today? Choose an action or tell me a little about your day.');respond('stand');
+})();
