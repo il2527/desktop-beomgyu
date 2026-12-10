@@ -166,3 +166,13 @@ I would compare each action with comfort off and on, asking whether the settled 
 I noticed that the source GIF cropped the hands at its rectangular frame edges. Removing the background could not recover the missing anatomy. I asked for a complete isolated figure with both hands and feet inside the silhouette. I used AI image editing to extend the clothing, arms, hands, and lower body, then used an SVG clip of the original photographic head so the displayed face is not the generated replacement. The completed body is inferred, not original footage.
 
 The website now animates a complete figure with connected photo-textured arm strips and a padded viewBox, rather than playing the cropped GIF frames. Playful repeats a gentle open-arm invitation. Quiet comfort opens once and holds, offering a patient presence rather than a faster/slower loop. Reduced motion shows a still open pose. This replaces the earlier one-second GIF hold described above. I keep the old original frames in history for reference. The archived Mac download has not been changed.
+
+## Correcting the heart-like pose
+
+I rejected the previous hug because its hands converged in the center of the chest like a heart gesture. My intended hug brings the forearms horizontally across the body, with the hands reaching toward opposite sides and one forearm slightly above the other. I replaced the final shoulder/elbow/wrist targets and interpolate bone angles and lengths so the hand does not collapse through its elbow during the change of direction. This remains an articulated photo prototype, not captured video of a real embrace.
+
+## Keeping the actual horizontal embrace
+
+On closer comparison, the original GIF already contained the correct embrace in its second half. I rejected my articulated replacement because it made a heart-like gesture and distorted the arms. I now use original frames 10–19, where both hands remain inside the source frame, followed by the reverse sequence to release the hug. The original upper body, shoulders, hands, and face move together as captured. I align the waist and blend it into the completed lower-body cutout, keeping the whole figure visible without a rectangular backdrop. Only the lower body is inferred; the hug gesture is original footage. The previous synthetic arm-rig experiments are superseded, and Quiet comfort remains removed.
+
+The torso and head also lean with the arms because the complete original upper-body frames play together. I do not rotate isolated arms over a stationary torso. I preload the original frames to reduce first-play decoding pauses, and keep both the rectangular backdrop and the Quiet comfort control removed.
