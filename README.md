@@ -1,3 +1,13 @@
+## My desktop chat bubble — Mac app 1.2.0
+
+I changed the downloaded app from a full-page control window into the transparent desktop character with a small chat bubble beside him. The website layout remains the same. The native bubble is 330 × 440 points, stays inside the current screen work area, and opens beside the character on whichever side has room. It contains a local conversation log, suggested replies, text input, a close button, and Undo Trash. The transcript scrolls inside the bubble. The full-page control HTML is no longer included or opened by the native app.
+
+I made clicking the character toggle chat, while dragging repositions him. Opening chat pauses wandering; choosing Walk/Run closes chat and starts movement. A manual close can resume movement that was paused to talk. Stay/Hug/Celebrate keep the bubble nearby. Command-Return reopens chat while the app is active. Right-click/the BG menu retains movement speed, size, Trash, Undo, visibility and Quit. The app asks older same-ID copies to quit on launch to prevent duplicate companions.
+
+I added occasional idle thoughts: a brief ellipsis followed by a short phrase, without stealing keyboard focus or automatically opening the chat window. They are suppressed during conversation, wandering, hugs, celebrations and file delivery. These thoughts and replies are scripted; no live AI service is connected. File handling still requires explicit selection/drop and confirmation.
+
+I verified the native bubble, free text and fatigue response, Hug selection, closing/reopening by clicking the character, Run closing the bubble, and Command-Return reopening it. I rebuilt and verified the signature and ZIP metadata. The new ZIP is Desktop-Beomgyu-1.2.0.zip and includes a quickstart; the bubble visibly shows 1.2.0. Real user files were not moved in this test. Apple notarization remains unfinished.
+
 ## My Mac download correction — version 1.1.0
 
 I found that the website still linked to the old archived ZIP even though I had updated the browser experience. I rebuilt the native Mac app as version 1.1.0 and published a new, explicitly versioned ZIP. The website now points to the immutable release commit rather than the older Desktop-Beomgyu.zip.
