@@ -90,7 +90,29 @@
   parent.insertBefore($('.'+gait+'-front-arm'),parent.firstElementChild);
   parent.appendChild($('.'+gait+(gait==='walk'?'-rear-arm':'-back-arm')));parent.appendChild(head);
  }
- let mode='stand',x=70,y=50,last=0,distance=0,speed=0,face=1,heading=.4,turn=0,turnVelocity=0,turnAt=0;
+ // Choose distant destinations across the whole scene, with no idle state between trips.
+ function createWanderer(random=Math.random){
+  let target=null,previousCell=-1,heading=.4;
+  function destination(x,y,bounds){
+   const {minX,minY,maxX,maxY}=bounds,w=maxX-minX,h=maxY-minY;
+   const cells=Array.from({length:9},(_,i)=>({i,x:minX+w*((i%3+.15+random()*.7)/3),y:minY+h*((Math.floor(i/3)+.15+random()*.7)/3)}));
+   const far=cells.filter(p=>p.i!==previousCell&&Math.hypot(p.x-x,p.y-y)>Math.hypot(w,h)*.45);
+   const choices=far.length?far:cells.sort((a,b)=>Math.hypot(b.x-x,b.y-y)-Math.hypot(a.x-x,a.y-y)).slice(0,3);
+   target=choices[Math.floor(random()*choices.length)];previousCell=target.i;
+  }
+  return {reset(){target=null;},step(x,y,bounds,speed,dt){
+   if(!target||target.x>bounds.maxX||target.y>bounds.maxY||Math.hypot(target.x-x,target.y-y)<Math.max(24,speed*dt*2))destination(x,y,bounds);
+   const desired=Math.atan2(target.y-y,target.x-x);
+   heading+=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading))*(1-Math.exp(-dt*9));
+   let nx=x+Math.cos(heading)*speed*dt,ny=y+Math.sin(heading)*speed*dt;
+   // Reflect immediately at an edge instead of clamping repeated steps in place.
+   if(nx<bounds.minX||nx>bounds.maxX){heading=Math.PI-heading;nx=Math.max(bounds.minX,Math.min(bounds.maxX,nx));target=null;}
+   if(ny<bounds.minY||ny>bounds.maxY){heading=-heading;ny=Math.max(bounds.minY,Math.min(bounds.maxY,ny));target=null;}
+   return {x:nx,y:ny};
+  }};
+ }
+ const wanderer=createWanderer();
+ let mode='stand',x=70,y=50,last=0,distance=0,speed=0,face=1;
  let trashPhase='idle',phaseAt=0;
  const descriptions={stand:"I'll stay right here.",walk:'A little wander, just keeping you company.',run:'A little burst of energy!',celebrate:'Your little wins deserve a celebration.',hug:'Take your time. I’m right here.',trash:'I’ll take this little note to the Trash.'};
  const names={stand:'Stay',walk:'Walk',run:'Run',celebrate:'Celebrate',hug:'Hug',trash:'Take out trash'};
@@ -110,7 +132,7 @@
  }
  function startTrash(){speed=0;setTrashPhase('pickup',performance.now());setCaption(descriptions.trash);}
  function modeChanged(){
-  const selected=$('input[name="movement"]:checked');if(!selected)return;mode=selected.id;speed=0;turnAt=0;
+  const selected=$('input[name="movement"]:checked');if(!selected)return;mode=selected.id;speed=0;wanderer.reset();
   clearTimeout(hugTimer);hugIndex=0;
   const movingChoice=mode==='walk'||mode==='run';paceGroup.hidden=!movingChoice;pace.disabled=!movingChoice;
   $('#trash-help').hidden=mode!=='trash';document.body.classList.toggle('trash-mode',mode==='trash');
@@ -139,14 +161,8 @@
    if(reduced.matches||len<3){x=tx;y=ty;setTrashPhase(trashPhase==='pickup'?'carry':'drop',now);}
    else {speed=Math.min(130,speed+dt*220);const step=Math.min(len,speed*dt),nx=x+dx/len*step,ny=y+dy/len*step;moved=Math.hypot(nx-x,ny-y);if(Math.abs(nx-x)>.01)face=nx>x?1:-1;x=nx;y=ny;distance+=moved;}
   }else if((mode==='walk'||mode==='run')&&!reduced.matches){
-   if(now>turnAt){turn=(Math.random()-.5)*1.5;turnAt=now+700+Math.random()*1600;}
-   turnVelocity+=(turn-turnVelocity)*(1-Math.exp(-dt*5));heading+=turnVelocity*dt;
-   let vx=Math.cos(heading),vy=Math.sin(heading);const edge=55;
-   vx+=Math.max(0,1-(x-minX)/edge)*2-Math.max(0,1-(maxX-x)/edge)*2;
-   vy+=Math.max(0,1-(y-minY)/edge)*2-Math.max(0,1-(maxY-y)/edge)*2;
-   const desired=Math.atan2(vy,vx);heading+=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading))*(1-Math.exp(-dt*4));
-   const targetSpeed=(running?110:48)*Number(pace.value)/100;speed+=(targetSpeed-speed)*(1-Math.exp(-dt*5));
-   const nx=Math.max(minX,Math.min(maxX,x+Math.cos(heading)*speed*dt)),ny=Math.max(minY,Math.min(maxY,y+Math.sin(heading)*speed*dt));
+   const targetSpeed=(running?155:62)*Number(pace.value)/100;speed+=(targetSpeed-speed)*(1-Math.exp(-dt*7));
+   const next=wanderer.step(x,y,{minX,minY,maxX,maxY},speed,dt),nx=next.x,ny=next.y;
    moved=Math.hypot(nx-x,ny-y);if(Math.abs(nx-x)>.02)face=nx>x?1:-1;x=nx;y=ny;distance+=moved;
   }else speed=0;
   if(mode==='trash'&&trashPhase==='drop'&&now-phaseAt>350)setTrashPhase('celebrate',now);

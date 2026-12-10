@@ -1,3 +1,9 @@
+## My continuous wandering update
+
+I noticed that short random turns could keep the character circling in one area. I replaced that steering with distant destinations sampled across a 3-by-3 division of the preview. Destinations vary within each region; I prefer a destination at least 45% of the scene diagonal away and avoid repeating the previous destination region. He chooses the next destination before reaching the old one, without entering Stay. At an edge I reflect the direction immediately instead of repeatedly pushing into a boundary.
+
+I kept the Walk/Run speed slider. At 100%, walking targets 62 CSS pixels per second and running targets 155; at 180%, those become 111.6 and 279. These values control translation across the preview, not just the limb animation. The gait phase still comes from actual distance traveled, so the arms and legs follow the movement. Reduced-motion preferences remain respected. This website is bounded by its preview; the downloadable Mac companion is separate and has not been rebuilt in this update.
+
 ## My conversation-first iteration
 
 I replaced the separate action grid with six first-person conversation choices. I wanted visitors to discover what the character can do without having to guess the exact keywords. The opening message introduces Stay, Walk, Run, Celebrate, Hug, and the Trash demonstration. Clicking a sentence sends it into the conversation and selects the same animation state as a typed request. “What else can we do?” brings back all six choices, so later replies do not hide the other features.
