@@ -144,8 +144,8 @@ body:has(#hug:checked) .hug-preview{display:none!important}
 /* Reserve room below the complete hug so captions never cover the shoes. */
 body:has(#hug:checked) .scene-caption{bottom:68px}
 
-/* Native transparent animation, with a static reduced-motion alternative. */
-.hug-native-motion{display:none;position:absolute;left:-25%;top:0;width:150%;height:100%;object-fit:contain;pointer-events:none}
-body.hug-native-ready:has(#hug:checked) .hug-native-motion{display:block}
-body.hug-native-ready:has(#hug:checked) .whole-frame-hug{visibility:hidden}
-@media(prefers-reduced-motion:reduce){.hug-native-motion{display:none!important}body.hug-native-ready:has(#hug:checked) .whole-frame-hug{visibility:visible!important}}
+/* Brief dissolves only: no generated intermediate poses or body warping. */
+.hug-soft{display:none;position:absolute;left:-25%;top:0;width:150%;height:100%;object-fit:contain;pointer-events:none}
+body.hug-soft-ready:has(#hug:checked) .hug-soft{display:block}
+body.hug-soft-ready:has(#hug:checked) .whole-frame-hug{visibility:hidden}
+.whole-frame-hug{isolation:isolate}.hug-pose{mix-blend-mode:plus-lighter}
