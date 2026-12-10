@@ -1,3 +1,7 @@
+## My roomier layout update
+
+I enlarged the two main cards so the preview and conversation use available desktop window height instead of leaving a large empty area below Download. I widened the conversation column to 400px, increased headings, messages, reply buttons, and input spacing, and let the chat history grow with the card. I kept history scrolling inside its own region and retained the stacked mobile layout. Download remains below the cards; when the window is short or guidance expands, the page can scroll naturally rather than clipping controls. The character artwork, movement, and conversations are unchanged.
+
 ## My continuous wandering update
 
 I noticed that short random turns could keep the character circling in one area. I replaced that steering with distant destinations sampled across a 3-by-3 division of the preview. Destinations vary within each region; I prefer a destination at least 45% of the scene diagonal away and avoid repeating the previous destination region. He chooses the next destination before reaching the old one, without entering Stay. At an edge I reflect the direction immediately instead of repeatedly pushing into a boundary.
