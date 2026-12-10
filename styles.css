@@ -140,3 +140,6 @@ body.motion-ready.quiet-comfort:has(#celebrate:checked) .still{animation:none;tr
 .complete-hug{display:none;position:absolute;left:-25%;top:0;width:150%;height:100%;overflow:visible}
 body:has(#hug:checked) .complete-hug{display:block}
 body:has(#hug:checked) .hug-preview{display:none!important}
+
+/* Reserve room below the complete hug so captions never cover the shoes. */
+body:has(#hug:checked) .scene-caption{bottom:68px}

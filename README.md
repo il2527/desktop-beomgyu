@@ -1,5 +1,10 @@
 # Desktop Beomgyu
 
+## Current interaction update
+
+I removed Quiet comfort from the current interface after trying it as an earlier experiment. My current controls are Action, Movement speed, Character size, and Reset. Hug repeats an open–close–hold–release sequence with both forearms crossing in front of the chest. I expanded the shoulder and fingertip source coverage to avoid the clipped outline in the previous attempt. The face remains clipped from the original photo. The sections below document my earlier development process; descriptions of Quiet comfort are historical, not a current control.
+
+
 ## My project and why I made it
 
 I am developing Desktop Beomgyu, an unofficial, photo-based companion inspired by Beomgyu from TXT and Desktop Goose. I wanted a tiny character who could keep someone company, wander, run, celebrate, and offer a comforting hug. My intention is to make an ordinary computer interaction feel more personal and playful.
