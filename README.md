@@ -188,3 +188,7 @@ The early-frame extensions and the separate moving torso/static pants produced v
 ## Current fix: complete photographic pose frames
 
 Enlarging the articulated test still exposed angular sleeve distortion, so I did not publish that mesh experiment. I replaced the disconnected GIF/hand/trouser composite with six completed full-body photographic poses. In each pose the hand, sleeve, shirt, waist and trousers are one continuous image. The original photographic face is overlaid in each pose with a softly blended edge; the cap, neckline, and full-body silhouette remain continuous within each completed frame. Feet share a common baseline. The website steps through opening, reaching, wrapping, holding with a forward lean, and releasing; it does not deform separate wrist or waist patches. This is a short sequence of AI-assisted poses, not original full-body video, and it can look less fluid than captured footage. Earlier descriptions of the split-body and mesh experiments are historical. The archived Mac app remains unchanged.
+
+## Restoring the hug from before today's edits
+
+I corrected the rollback target: it is the original 20-frame transparent GIF sequence in commit d63e232, saved before the December 9 changes, rather than any of today's generated full-body versions. I restored its exact image data and 80 ms frame timings, and removed the added full-body pose sheet, fades, interpolated animation, and inferred legs. Quiet comfort remains removed, and the other interface controls stay as currently confirmed.
