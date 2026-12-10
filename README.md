@@ -1,3 +1,13 @@
+## My Mac download correction — version 1.1.0
+
+I found that the website still linked to the old archived ZIP even though I had updated the browser experience. I rebuilt the native Mac app as version 1.1.0 and published a new, explicitly versioned ZIP. The website now points to the immutable release commit rather than the older Desktop-Beomgyu.zip.
+
+The Mac app now bundles the current local conversation interface and a native bridge: a reply/action in the window controls the actual floating desktop character. The character renders with the same articulated SVG rigs as the website, including the approved opposite-arm/leg timing and anatomical layering, and the original transparent 20-frame Hug. Walk and Run have continuous full-work-area wandering and a 50–180% pace multiplier applied to actual translation. The selected screen’s visible work area is the native movement boundary. The old walk atlas and two-pose running renderer are no longer selected. Closing the control window leaves the character running; its menu reopens “Open companion & chat · 1.1.0”.
+
+Real Trash handling stays native: explicit file selection/drop, confirmation, delivery, and restore via Undo Mac Trash or the character menu. The little note in the preview is still simulated. No real user files were moved in this update. This remains local scripted conversation, not a live AI service. I compiled the app, verified the ad-hoc signature, inspected the ZIP version/resources/permissions, and observed the native control window trigger the floating character’s new Run renderer. I did not complete an end-to-end real-file delivery/Undo test in this iteration.
+
+To update, quit older running copies, extract Desktop-Beomgyu-1.1.0.zip, and replace the older app in Applications with the included app. The control window must say “Desktop Beomgyu · 1.1.0”. The ZIP includes a quickstart; corresponding native source/build inputs and a SHA-256 file live on the archive branch under native-1.1-source. It is still ad-hoc signed and not notarized by Apple.
+
 ## My fixed conversation layout correction
 
 I corrected the chat layout so new messages never increase the desktop cards or page height. The desktop shell is constrained to the viewport, both cards have a bounded height, and only the conversation log scrolls. I removed the roomier layout expansion and kept Download outside the scrolling region. Chat bubbles do not shrink; their container scrolls instead. Mobile retains the stacked layout so small screens can still reach every control.
