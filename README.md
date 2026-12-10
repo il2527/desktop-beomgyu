@@ -1,5 +1,12 @@
 # Desktop Beomgyu
 
+## My current compact interface
+
+I simplified the page into a personal companion preview, one compact control panel, and a single download bar. I kept Stay, Walk, Run, Celebrate, the restored original Hug, Take out trash, Character size, and Download. Movement speed appears only for Walk or Run. I removed the old introduction cards, separate Trash explanation section, pace-comparison action, Reset button, and design-process navigation from the interface.
+
+I added Take out trash to the action choices. In the website it uses a clearly labeled sample note: the character runs to collect it, carries it to the bin, celebrates, and offers Undo. The preview never reads or moves a visitor’s files. The separate Mac download retains the actual file/Trash function. I kept the approved walking/running images, arm layering, opposite arm-leg timing, and original 20-frame Hug media.
+
+
 ## Current interaction update
 
 I removed Quiet comfort from the current interface after trying it as an earlier experiment. My current controls are Action, Movement speed, Character size, and Reset. Hug repeats an open–close–hold–release sequence with both forearms crossing in front of the chest. I expanded the shoulder and fingertip source coverage to avoid the clipped outline in the previous attempt. The face remains clipped from the original photo. The sections below document my earlier development process; descriptions of Quiet comfort are historical, not a current control.
