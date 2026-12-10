@@ -81,7 +81,7 @@
  PhotoGaits.init('walk',$('.walk-rig'));
  PhotoGaits.init('run',$('.run-rig'));
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let x=80,y=110,target=null,last=0,distance=0,speed=0,face=1,heading=.4,turn=0,turnAt=0;
+ let x=80,y=110,target=null,last=0,distance=0,speed=0,face=1,heading=.4,turn=0,turnAt=0,turnVelocity=0,previousMode=null;
  document.body.classList.add('motion-ready');
  function reset(){target=null;speed=0;turnAt=0;}
  document.querySelectorAll('input[name="size"]').forEach(el=>el.addEventListener('change',reset));
@@ -103,24 +103,29 @@
  $('#pace').addEventListener('input',updatePace);
  function modeChanged(){
   updatePace();
-  reset();clearTimeout(hugTimer);hugIndex=0;
+  clearTimeout(hugTimer);hugIndex=0;
   const quiet=$('#quiet').checked;
   document.body.classList.toggle('quiet-comfort',quiet);
   const mode=document.querySelector('input[name="movement"]:checked').id;
+  if(mode!==previousMode){reset();previousMode=mode;}
   const descriptions={
    stand: quiet?'He stays nearby, quietly keeping you company.':'He stays nearby. Choose Walk or Run to see him move.',
-   walk: quiet?'He takes a slow, gentle walk.':'He keeps wandering with gentle, unpredictable turns.',
-   run: quiet?'He jogs at an easier pace, without rushing.':'He runs around the preview with quicker steps.',
+   walk: quiet?'No hurry. I’ll wander gently and keep you company.':'He keeps wandering with gentle, unpredictable turns.',
+   run: quiet?'We can take it easy. I’m here, at your pace.':'He runs around the preview with quicker steps.',
    celebrate: quiet?'A small, gentle celebration. Your little wins count.':'A happy bounce to celebrate your little wins!',
-   hug: quiet?'A slower hug. Take your time; there is no need to rush.':'An animated hug, just for you. You can always switch back to Stay.'
+   hug: quiet?'Take your time. You don’t have to do everything right now.':'An animated hug, just for you. You can always switch back to Stay.'
   };
   $('#response-title').textContent=({stand:'Stay',walk:'Walk',run:'Run',celebrate:'Celebrate',hug:'Hug'})[mode]+' · '+(quiet?'Quiet comfort':'Playful');
   $('#response-description').textContent=descriptions[mode];
+  $('#feeling-label').textContent=quiet?'Quiet comfort · No hurry':'Playful · A little energy';
   if($('#hug').checked)hugStep();
   caption.textContent=descriptions[mode];
  }
  document.querySelectorAll('input[name="movement"]').forEach(el=>el.addEventListener('change',modeChanged));
  $('#quiet').addEventListener('change',modeChanged);
+ $('#compare-run').addEventListener('click',()=>{
+  $('#run').checked=true;$('#pace').value=150;$('#quiet').checked=false;modeChanged();
+ });
  document.querySelector('form').addEventListener('reset',()=>setTimeout(modeChanged,0));
  reduced.addEventListener('change',modeChanged);
  modeChanged();
@@ -145,16 +150,19 @@
   let moved=0;
   if(active){
    // Continuous correlated wandering: random gentle turns, no target stops or loops.
-   if(now>turnAt){turn=(Math.random()-.5)*1.5;turnAt=now+700+Math.random()*1600;}
-   heading+=turn*dt;
+   const quiet=$('#quiet').checked;
+   if(now>turnAt){turn=(Math.random()-.5)*(quiet?.65:1.5);turnAt=now+(quiet?1800:700)+Math.random()*1600;}
+   turnVelocity+=(turn-turnVelocity)*(1-Math.exp(-dt*(quiet?1.3:5)));
+   heading+=turnVelocity*dt;
    let vx=Math.cos(heading),vy=Math.sin(heading);
    const edge=55;
    vx+=Math.max(0,1-(x-minX)/edge)*2-Math.max(0,1-(maxX-x)/edge)*2;
    vy+=Math.max(0,1-(y-minY)/edge)*2-Math.max(0,1-(maxY-y)/edge)*2;
    const desired=Math.atan2(vy,vx);
    const delta=Math.atan2(Math.sin(desired-heading),Math.cos(desired-heading));
-   heading+=delta*Math.min(1,dt*4);
-   speed=Math.min(speed+dt*180,(run?110:48)*(Number($('#pace').value)/100)*($('#quiet').checked?.55:1));
+   heading+=delta*(1-Math.exp(-dt*(quiet?2:4)));
+   const targetSpeed=(run?110:48)*(Number($('#pace').value)/100)*(quiet?.55:1);
+   speed+=(targetSpeed-speed)*(1-Math.exp(-dt*(quiet?1.4:5))); 
    const nx=Math.min(maxX,Math.max(minX,x+Math.cos(heading)*speed*dt));
    const ny=Math.min(maxY,Math.max(minY,y+Math.sin(heading)*speed*dt));
    moved=Math.hypot(nx-x,ny-y);
@@ -179,7 +187,7 @@
   }
   // The run photo faces left; the walk atlas faces right.
   const facing=moving&&run?-face:face;
-  const bob=moving?Math.sin(distance*.19)*(run?2:1):celebrate?Math.sin(now*.006)*($('#quiet').checked?1:4):0;
+  const bob=moving?Math.sin(distance*.19)*(run?2:1)*($('#quiet').checked?.3:1):celebrate?Math.sin(now*.006)*($('#quiet').checked?1:4):0;
   const drawX=hugging?maxX/2:x, drawY=hugging?maxY:y+bob;
   orbit.style.transform=`translate(${drawX}px,${drawY}px) scaleX(${moving?facing:1})`;
   requestAnimationFrame(tick);

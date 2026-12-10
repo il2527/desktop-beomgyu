@@ -117,3 +117,16 @@ body.motion-ready:has(#walk:checked):not(.is-moving) .walking{display:none}
  .settings-card form{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:start}
  .settings-card .response-card,.settings-card .reset-button{grid-column:1/-1}
 }
+
+/* Comfort has a visible identity as well as a gentler motion profile. */
+.feeling-label{position:absolute;top:14px;left:14px;z-index:4;font-size:14px;font-weight:600;color:#34513c;background:#ffffffdf;border:1px solid #b9cbae;border-radius:20px;padding:7px 12px;transition:background .7s,border-color .7s}
+.scene-note{margin-top:38px}
+body.quiet-comfort .feeling-label{background:#f0f5f4;border-color:#91aaa3;color:#314f49}
+body.quiet-comfort .response-card{background:#edf4f1;border-left-color:#60867b}
+body.quiet-comfort .desktop-scene{box-shadow:inset 0 0 70px #ffffff70}
+.comfort-comparison{padding:12px;margin:0 0 17px;border:1px solid #ced9c6;border-radius:10px;background:#f7faf3}
+.comfort-comparison strong{font-size:14px}.comfort-comparison p{font-size:14px;line-height:1.5;color:#526358;margin:6px 0 10px}
+.comfort-comparison button{font:inherit;font-size:14px;font-weight:600;border:1px solid #6e8763;background:white;color:#34513c;border-radius:7px;padding:9px 12px;cursor:pointer}
+.comfort-comparison button:hover{background:#eaf1e3}.comfort-comparison button:focus-visible{outline:3px solid #7d9c56;outline-offset:3px}
+@media(min-width:651px) and (max-width:900px){.comfort-comparison{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.feeling-label{transition:none}}

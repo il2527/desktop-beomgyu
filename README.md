@@ -143,3 +143,9 @@ I organized the main branch to show only `index.html`, `styles.css`, `script.js`
 My archived Mac app download: https://github.com/il2527/desktop-beomgyu/raw/refs/heads/codex/archive-before-four-file/Desktop-Beomgyu.zip
 
 My earlier files: https://github.com/il2527/desktop-beomgyu/tree/codex/archive-before-four-file
+
+## How I responded to feedback about emotional contrast
+
+I received feedback that Quiet comfort might feel like only a speed reduction. I revised the website to communicate a different quality of company: gradual acceleration and deceleration, smoother and less frequent random turns, less vertical bounce, and reassuring first-person character captions. I kept the approved opposite arm-leg timing and fixed arm depth. Turning comfort on while moving no longer resets the movement speed to zero.
+
+I added a “Try Run at 150%” button to set Run, 150% pace, and Quiet comfort off. I can then toggle comfort to compare the same action and slider value. A visible feeling label and a muted green comfort response card reinforce the state without relying only on color. These are design hypotheses, not results from a classmate study. I still want to ask classmates whether they notice the easing, gesture, and wording differences, and whether they describe comfort as reassuring rather than simply slower. The changes apply to the website preview; the archived Mac build is unchanged.
